@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="style2.css">
 <link rel="stylesheet" href="style3.css">
 <style>
-  /* Extra page-level fixes */
   body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
   main { overflow-x: clip; }
   .flex { display: flex; }
@@ -27,6 +26,190 @@
   .gap-40 { gap: 10rem; }
   .w-full { width: 100%; }
   .min-h-screen { min-height: 100vh; }
+
+  /* ── MOBILE MENU ── */
+  #mobile-menu {
+    display: none; position: fixed;
+    top: 4rem; left: 0; right: 0; bottom: 0;
+    background: hsl(0,0%,11%); z-index: 49;
+    flex-direction: column; padding: 1rem 1.5rem;
+    overflow-y: auto; border-top: 1px solid hsl(60,3%,15%);
+  }
+  #mobile-menu.open { display: flex; }
+  .mob-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.875rem 0; font-size: 1.0625rem; font-weight: 500;
+    color: hsl(45,40%,98%); border: none; border-bottom: 1px solid hsl(60,3%,15%);
+    background: none; cursor: pointer; width: 100%; text-align: left;
+    transition: color 0.15s;
+  }
+  .mob-link:hover { color: hsl(40,9%,75%); }
+  .mob-link svg { width: 1rem; height: 1rem; transition: transform 0.2s; flex-shrink:0; }
+  .mob-link.mob-open svg { transform: rotate(180deg); }
+  .mob-sub {
+    display: none; flex-direction: column;
+    padding: 0.5rem 0 0.5rem 1rem; border-bottom: 1px solid hsl(60,3%,15%);
+  }
+  .mob-sub.mob-open { display: flex; }
+  .mob-sub a {
+    padding: 0.5rem 0.75rem; font-size: 0.9rem;
+    color: hsl(40,9%,70%); border-radius: 0.375rem; transition: background 0.15s, color 0.15s;
+  }
+  .mob-sub a:hover { background: hsl(60,3%,18%); color: hsl(45,40%,98%); }
+  .mob-actions { display: flex; gap: 0.75rem; padding-top: 1.5rem; }
+  .mob-actions button { flex: 1; }
+
+  /* ── DESKTOP NAV DROPDOWN ── */
+  .nav-dropdown {
+    position: absolute; top: calc(100% + 0.75rem); left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    min-width: 200px; background: hsl(0,0%,11%);
+    border: 1px solid hsl(60,3%,18%); border-radius: 0.75rem;
+    padding: 0.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    z-index: 100; opacity: 0; pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .nav-dropdown.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .nav-dropdown a {
+    display: block; padding: 0.5rem 0.75rem; font-size: 0.875rem;
+    color: hsl(40,9%,75%); border-radius: 0.375rem; transition: background 0.15s, color 0.15s;
+  }
+  .nav-dropdown a:hover { background: hsl(60,3%,18%); color: hsl(45,40%,98%); }
+  .nav-links li { position: relative; }
+
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  /* ── AUTH MODAL ── */
+  .auth-modal {
+    position: relative; width: 100%; max-width: 400px;
+    background: hsl(0,0%,15%);
+    border: 1px solid hsl(60,3%,22%);
+    border-radius: 1.25rem; padding: 2rem 1.75rem 1.5rem;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    animation: modalIn 0.22s ease;
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform: scale(0.96) translateY(10px); }
+    to   { opacity:1; transform: scale(1) translateY(0); }
+  }
+  .auth-close {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 1.875rem; height: 1.875rem; border-radius: 50%;
+    background: hsl(60,3%,22%); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: hsl(40,9%,70%); transition: background 0.15s;
+  }
+  .auth-close:hover { background: hsl(60,3%,30%); }
+  .auth-close svg { width: 1rem; height: 1rem; }
+
+  .auth-logo { margin-bottom: 1rem; }
+  .auth-logo svg { width: 2.25rem; height: 2.25rem; }
+
+  .auth-modal h2 {
+    font-size: 1.625rem; font-weight: 700; color: hsl(45,40%,98%);
+    line-height: 1.2; margin-bottom: 0.25rem;
+  }
+  .auth-modal .auth-sub {
+    font-size: 1.0625rem; color: hsl(40,9%,52%); margin-bottom: 1.5rem;
+  }
+
+  /* Tabs */
+  .auth-tabs {
+    display: flex; background: hsl(60,3%,12%);
+    border-radius: 0.5rem; padding: 0.25rem; margin-bottom: 1.5rem; gap: 0;
+  }
+  .auth-tab {
+    flex: 1; padding: 0.5rem; text-align: center;
+    font-size: 0.875rem; font-weight: 500; border-radius: 0.375rem;
+    border: none; cursor: pointer; background: transparent;
+    color: hsl(40,9%,55%); transition: background 0.15s, color 0.15s; font-family: inherit;
+  }
+  .auth-tab.active { background: hsl(60,3%,22%); color: hsl(45,40%,98%); }
+
+  /* OAuth buttons */
+  .btn-oauth {
+    position: relative; height: 2.625rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    width: 100%; border-radius: 0.5rem;
+    border: 1px solid hsl(60,1%,28%); background: hsl(60,1%,14%);
+    color: hsl(45,40%,95%); font-size: 0.9375rem; font-weight: 500;
+    cursor: pointer; font-family: inherit; transition: background 0.15s;
+  }
+  .btn-oauth:hover { background: hsl(60,1%,20%); border-color: hsl(60,1%,36%); }
+  .btn-oauth svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+  .last-used {
+    position: absolute; top: -9px; right: 10px;
+    background: hsl(217,75%,49%); color: #fff;
+    font-size: 0.6875rem; font-weight: 600; padding: 1px 7px; border-radius: 20px;
+  }
+
+  .auth-divider {
+    display: flex; align-items: center; gap: 0.625rem; margin: 0.375rem 0;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content:''; flex:1; height:1px; background: hsl(60,3%,20%);
+  }
+  .auth-divider span { font-size: 0.75rem; color: hsl(40,9%,45%); }
+
+  /* Form fields */
+  .auth-form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .auth-form.hidden { display: none; }
+  .auth-field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .auth-field label { font-size: 0.8125rem; font-weight: 500; color: hsl(45,40%,82%); }
+  .auth-field input {
+    height: 2.5rem; padding: 0 0.875rem;
+    background: hsl(60,1%,17%); border: 1px solid hsl(60,1%,26%);
+    border-radius: 0.5rem; color: hsl(45,40%,98%); font-size: 0.9375rem;
+    font-family: inherit; outline: none; transition: border-color 0.15s; width: 100%;
+  }
+  .auth-field input:focus { border-color: hsl(47,10%,55%); }
+  .auth-field input::placeholder { color: hsl(40,9%,42%); }
+  .auth-field input.err { border-color: hsl(0,75%,55%); }
+  .field-err { font-size: 0.75rem; color: hsl(0,75%,65%); display: none; }
+  .field-err.show { display: block; }
+
+  .forgot-row { display: flex; justify-content: flex-end; margin-top: -0.25rem; }
+  .forgot-row a {
+    font-size: 0.8125rem; color: hsl(217,100%,72%);
+    background: none; border: none; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 2px; font-family: inherit;
+  }
+  .forgot-row a:hover { color: hsl(217,100%,80%); }
+
+  .auth-alert {
+    font-size: 0.8125rem; border-radius: 0.5rem; padding: 0.625rem 0.75rem; display: none;
+  }
+  .auth-alert.show { display: block; }
+  .auth-alert.err { color: hsl(0,80%,68%); background: hsl(0,33%,14%); border: 1px solid hsl(0,45%,22%); }
+  .auth-alert.ok  { color: hsl(142,69%,60%); background: hsl(142,37%,11%); border: 1px solid hsl(142,45%,18%); }
+
+  .btn-submit {
+    height: 2.75rem; border-radius: 0.5rem;
+    background: hsl(45,40%,98%); color: hsl(0,0%,11%);
+    font-size: 0.9375rem; font-weight: 600; border: none; cursor: pointer;
+    font-family: inherit; margin-top: 0.25rem; transition: background 0.15s;
+  }
+  .btn-submit:hover { background: hsl(45,30%,90%); }
+
+  .auth-footer { text-align: center; margin-top: 1rem; font-size: 0.875rem; color: hsl(40,9%,55%); }
+  .auth-footer button {
+    background: none; border: none; cursor: pointer; color: hsl(45,40%,98%);
+    font-weight: 600; font-family: inherit; font-size: inherit;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .auth-sso {
+    display: flex; align-items: center; gap: 0.5rem; justify-content: center;
+    margin-top: 0.875rem; font-size: 0.8125rem; color: hsl(40,9%,50%);
+  }
+  .auth-sso svg { width: 0.875rem; height: 0.875rem; }
+  .auth-sso a { color: hsl(45,40%,95%); text-decoration: underline; }
 </style>
 </head>
 <body class="flex min-h-dvh flex-col" style="background:hsl(0,0%,11%);color:hsl(45,40%,98%);font-family:'Inter',ui-sans-serif,system-ui,sans-serif">
@@ -63,8 +246,35 @@
 
       <!-- Desktop nav links -->
       <nav aria-label="Main" class="nav-links" style="list-style:none">
-        <li><button style="display:inline-flex;align-items:center;gap:.25rem;font-size:.875rem;color:hsl(var(--foreground));background:none;border:none;cursor:pointer">Solutions<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="chev" style="width:1rem;height:1rem;transition:transform 200ms" aria-hidden="true"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg></button></li>
-        <li><button style="display:inline-flex;align-items:center;gap:.25rem;font-size:.875rem;color:hsl(var(--foreground));background:none;border:none;cursor:pointer">Resources<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="chev" style="width:1rem;height:1rem;transition:transform 200ms" aria-hidden="true"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg></button></li>
+        <li>
+          <button class="nav-dd-btn" data-dd="dd-solutions" style="display:inline-flex;align-items:center;gap:.25rem;font-size:.875rem;color:hsl(var(--foreground));background:none;border:none;cursor:pointer">
+            Solutions
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="chev" style="width:1rem;height:1rem;transition:transform 200ms" aria-hidden="true"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg>
+          </button>
+          <div class="nav-dropdown" id="dd-solutions">
+            <a href="/enterprise-landing">Enterprise</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/prototypes">Prototyping</a>
+            <a href="/tools">Internal Tools</a>
+            <a href="/designers">Designers</a>
+            <a href="/marketers">Marketers</a>
+            <a href="/founders">Founders</a>
+          </div>
+        </li>
+        <li>
+          <button class="nav-dd-btn" data-dd="dd-resources" style="display:inline-flex;align-items:center;gap:.25rem;font-size:.875rem;color:hsl(var(--foreground));background:none;border:none;cursor:pointer">
+            Resources
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="chev" style="width:1rem;height:1rem;transition:transform 200ms" aria-hidden="true"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg>
+          </button>
+          <div class="nav-dropdown" id="dd-resources">
+            <a href="https://docs.lovable.dev/introduction/welcome" target="_blank">Learn</a>
+            <a href="/templates">Templates</a>
+            <a href="/guides">Guides</a>
+            <a href="/videos">Videos</a>
+            <a href="/blog">Blog</a>
+            <a href="/support">Support</a>
+          </div>
+        </li>
         <li><a href="/enterprise-landing" style="font-size:.875rem;color:hsl(var(--foreground))">Enterprise</a></li>
         <li><a href="/pricing" style="font-size:.875rem;color:hsl(var(--foreground))">Pricing</a></li>
         <li><a href="/community" style="font-size:.875rem;color:hsl(var(--foreground))">Community</a></li>
@@ -75,16 +285,54 @@
     <!-- Right buttons -->
     <div class="nav-right">
       <div style="display:flex;gap:.5rem">
-        <button class="btn-login hidden-mobile" id="login-link" type="button">Log in</button>
-        <button class="btn-getstarted" id="signup-link" type="button">Get started</button>
+        <button class="btn-login hidden-mobile" type="button" id="btn-login-nav">Log in</button>
+        <button class="btn-getstarted" type="button" id="btn-signup-nav">Get started</button>
       </div>
       <!-- Mobile menu icon -->
-      <button class="btn-mobile-menu hidden-desktop" type="button" aria-expanded="false" aria-label="Open navigation menu" id="mobile-nav-trigger">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem" aria-hidden="true"><path fill="currentColor" d="M12 17.25a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5zm9-6a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5zm0-6a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5z"/></svg>
+      <button class="btn-mobile-menu hidden-desktop" type="button" aria-expanded="false" aria-label="Open navigation menu" id="btn-mobile-menu-trigger">
+        <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem" aria-hidden="true"><path fill="currentColor" d="M12 17.25a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5zm9-6a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5zm0-6a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5z"/></svg>
+        <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem;display:none" aria-hidden="true"><path fill="currentColor" d="M6.225 4.811a.75.75 0 0 0-1.06 1.06L10.939 12l-5.773 6.129a.75.75 0 1 0 1.06 1.06L12 13.061l5.774 5.775a.75.75 0 1 0 1.06-1.06L13.061 12l5.774-5.775a.75.75 0 0 0-1.06-1.06L12 10.939z"/></svg>
       </button>
     </div>
   </div>
 </nav>
+
+<!-- ── MOBILE MENU ── -->
+<div id="mobile-menu">
+  <!-- Solutions -->
+  <button class="mob-link" onclick="toggleMobSub('mob-solutions',this)">
+    Solutions
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg>
+  </button>
+  <div class="mob-sub" id="mob-solutions">
+    <a href="/enterprise-landing" onclick="closeMobileMenu()">Enterprise</a>
+    <a href="/pricing" onclick="closeMobileMenu()">Pricing</a>
+    <a href="/prototypes" onclick="closeMobileMenu()">Prototyping</a>
+    <a href="/tools" onclick="closeMobileMenu()">Internal Tools</a>
+    <a href="/designers" onclick="closeMobileMenu()">Designers</a>
+    <a href="/founders" onclick="closeMobileMenu()">Founders</a>
+  </div>
+  <!-- Resources -->
+  <button class="mob-link" onclick="toggleMobSub('mob-resources',this)">
+    Resources
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg>
+  </button>
+  <div class="mob-sub" id="mob-resources">
+    <a href="https://docs.lovable.dev" target="_blank" onclick="closeMobileMenu()">Learn</a>
+    <a href="/templates" onclick="closeMobileMenu()">Templates</a>
+    <a href="/guides" onclick="closeMobileMenu()">Guides</a>
+    <a href="/blog" onclick="closeMobileMenu()">Blog</a>
+    <a href="/support" onclick="closeMobileMenu()">Support</a>
+  </div>
+  <a class="mob-link" href="/enterprise-landing" onclick="closeMobileMenu()" style="text-decoration:none">Enterprise</a>
+  <a class="mob-link" href="/pricing" onclick="closeMobileMenu()" style="text-decoration:none">Pricing</a>
+  <a class="mob-link" href="/community" onclick="closeMobileMenu()" style="text-decoration:none">Community</a>
+  <a class="mob-link" href="/security" onclick="closeMobileMenu()" style="text-decoration:none">Security</a>
+  <div class="mob-actions">
+    <button class="btn-login mob-open-login" type="button">Log in</button>
+    <button class="btn-getstarted mob-open-signup" type="button">Get started</button>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════════════════
      MAIN CONTENT
@@ -722,58 +970,490 @@
 
 </main>
 
+<!-- ══════════════════════════════════════════════════════
+     AUTH MODAL
+══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="auth-modal" id="auth-modal-box">
+    <button class="auth-close" onclick="closeModal()" aria-label="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path fill="currentColor" d="M6.225 4.811a.75.75 0 0 0-1.06 1.06L10.939 12l-5.773 6.129a.75.75 0 1 0 1.06 1.06L12 13.061l5.774 5.775a.75.75 0 1 0 1.06-1.06L13.061 12l5.774-5.775a.75.75 0 0 0-1.06-1.06L12 10.939z"/></svg>
+    </button>
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <svg viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:2.25rem;height:2.25rem">
+        <mask id="am-mask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M6.89785 0C10.7074 0 13.7957 3.17898 13.7957 7.10046V9.79908H16.0913C19.9009 9.79908 22.9892 12.9781 22.9892 16.8995C22.9892 20.821 19.9009 24 16.0913 24H0V7.10046C0 3.17898 3.08827 0 6.89785 0Z" fill="url(#am-g)"/>
+        </mask>
+        <g mask="url(#am-mask)">
+          <g filter="url(#am-f0)"><ellipse cx="10.0844" cy="12.8114" rx="15.5619" ry="15.9769" fill="#4B73FF"/></g>
+          <g filter="url(#am-f1)"><ellipse cx="11.7941" cy="4.04332" rx="19.9306" ry="15.9769" fill="#FF66F4"/></g>
+          <g filter="url(#am-f2)"><ellipse cx="15.0451" cy="1.037" rx="15.5619" ry="14.0311" fill="#FF0105"/></g>
+          <g filter="url(#am-f3)"><ellipse cx="12.071" cy="4.03913" rx="9.35889" ry="9.60846" fill="#FE7B02"/></g>
+        </g>
+        <defs>
+          <filter id="am-f0" x="-12.6378" y="-10.3257" width="45.4442" height="46.2743" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+          <filter id="am-f1" x="-15.2967" y="-19.0938" width="54.1815" height="46.2743" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+          <filter id="am-f2" x="-7.67707" y="-20.1544" width="45.4442" height="42.3827" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+          <filter id="am-f3" x="-4.44806" y="-12.7296" width="33.0382" height="33.5375" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+          <linearGradient id="am-g" x1="7.73627" y1="4.21757" x2="15.0724" y2="23.8669" gradientUnits="userSpaceOnUse"><stop offset="0.025" stop-color="#FF8E63"/><stop offset="0.56" stop-color="#FF7EB0"/><stop offset="0.95" stop-color="#4B73FF"/></linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Heading -->
+    <h2 id="auth-heading">Start Building.</h2>
+    <p class="auth-sub" id="auth-subheading">Log in to your account</p>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Log in</button>
+      <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Sign up</button>
+    </div>
+
+    <!-- Alert -->
+    <div class="auth-alert" id="auth-alert"></div>
+
+    <!-- ── LOGIN FORM ── -->
+    <div id="form-login">
+      <!-- OAuth -->
+      <div style="display:flex;flex-direction:column;gap:.625rem;margin-bottom:.75rem">
+        <button class="btn-oauth" onclick="oauthClick('Google')">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Continue with Google
+        </button>
+        <button class="btn-oauth" onclick="oauthClick('GitHub')" style="border-color:hsl(217,75%,49%)">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          Continue with GitHub
+          <span class="last-used">Last used</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>OR</span></div>
+      <form class="auth-form" id="login-form" onsubmit="submitLogin(event)">
+        <div class="auth-field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+          <span class="field-err" id="err-login-email"></span>
+        </div>
+        <div class="auth-field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+          <span class="field-err" id="err-login-password"></span>
+        </div>
+        <div class="forgot-row">
+          <a onclick="showForgot()" tabindex="0">Forgot password?</a>
+        </div>
+        <button class="btn-submit" type="submit">Continue with email</button>
+      </form>
+    </div>
+
+    <!-- ── FORGOT PASSWORD FORM ── -->
+    <div id="form-forgot" class="auth-form hidden">
+      <p style="font-size:.875rem;color:hsl(40,9%,65%);margin-bottom:.75rem">Enter your email and we'll send you a reset link.</p>
+      <div class="auth-field">
+        <label for="forgot-email">Email</label>
+        <input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email">
+        <span class="field-err" id="err-forgot-email"></span>
+      </div>
+      <button class="btn-submit" style="margin-top:.5rem" onclick="submitForgot()">Send reset link</button>
+      <div style="text-align:center;margin-top:.75rem">
+        <button onclick="backToLogin()" style="background:none;border:none;cursor:pointer;color:hsl(217,100%,72%);font-size:.875rem;font-family:inherit;text-decoration:underline">← Back to login</button>
+      </div>
+    </div>
+
+    <!-- ── SIGNUP FORM ── -->
+    <div id="form-signup" class="auth-form hidden">
+      <!-- OAuth for signup -->
+      <div style="display:flex;flex-direction:column;gap:.625rem;margin-bottom:.75rem">
+        <button class="btn-oauth" onclick="oauthClick('Google')">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Continue with Google
+        </button>
+        <button class="btn-oauth" onclick="oauthClick('GitHub')">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          Continue with GitHub
+        </button>
+      </div>
+      <div class="auth-divider"><span>OR</span></div>
+      <form onsubmit="submitSignup(event)" style="display:flex;flex-direction:column;gap:.75rem">
+        <div class="auth-field">
+          <label for="su-name">Full Name</label>
+          <input type="text" id="su-name" placeholder="John Doe" autocomplete="name">
+          <span class="field-err" id="err-su-name"></span>
+        </div>
+        <div class="auth-field">
+          <label for="su-email">Email</label>
+          <input type="email" id="su-email" placeholder="you@example.com" autocomplete="email">
+          <span class="field-err" id="err-su-email"></span>
+        </div>
+        <div class="auth-field">
+          <label for="su-phone">Phone Number</label>
+          <input type="tel" id="su-phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+          <span class="field-err" id="err-su-phone"></span>
+        </div>
+        <div class="auth-field">
+          <label for="su-password">Password</label>
+          <input type="password" id="su-password" placeholder="Min. 8 characters" autocomplete="new-password">
+          <span class="field-err" id="err-su-password"></span>
+        </div>
+        <div class="auth-field">
+          <label for="su-confirm">Confirm Password</label>
+          <input type="password" id="su-confirm" placeholder="Re-enter password" autocomplete="new-password">
+          <span class="field-err" id="err-su-confirm"></span>
+        </div>
+        <button class="btn-submit" type="submit">Create account</button>
+      </form>
+    </div>
+
+    <!-- Switch login/signup -->
+    <div class="auth-footer" id="auth-footer-switch">
+      Don't have an account? <button onclick="switchTab('signup')">Sign up</button>
+    </div>
+
+    <!-- SSO -->
+    <div class="auth-sso">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v1h1.5A2.5 2.5 0 0 1 21 10.5v8A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-8A2.5 2.5 0 0 1 5.5 8H7V7a5 5 0 0 1 5-5zm0 1.5A3.5 3.5 0 0 0 8.5 7v1h7V7A3.5 3.5 0 0 0 12 3.5z"/></svg>
+      SSO available on <a href="/enterprise-landing">Business and Enterprise</a> plans
+    </div>
+  </div>
+</div>
+
 <script>
-// ── Meet Lovable Step Switching ──
-const steps = document.querySelectorAll('.meet-step');
-const videos = document.querySelectorAll('.meet-video-slot');
-const vidEls = [document.getElementById('vid0'), document.getElementById('vid1'), document.getElementById('vid2')];
+(function() {
+  // ── Run after DOM is ready ──
+  function init() {
 
-function activateStep(idx) {
-  steps.forEach((s,i) => {
-    s.classList.toggle('active', i === idx);
-    s.classList.toggle('inactive', i !== idx);
-    s.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
-  });
-  videos.forEach((v,i) => {
-    v.classList.toggle('active', i === idx);
-    v.classList.toggle('inactive', i !== idx);
-    if (i === idx && vidEls[i]) {
-      vidEls[i].play().catch(()=>{});
-    } else if (vidEls[i]) {
-      vidEls[i].pause();
+    // ── Meet Lovable Step Switching ──
+    var steps = document.querySelectorAll('.meet-step');
+    var videoSlots = document.querySelectorAll('.meet-video-slot');
+    var vidEls = [
+      document.getElementById('vid0'),
+      document.getElementById('vid1'),
+      document.getElementById('vid2')
+    ];
+
+    function activateStep(idx) {
+      steps.forEach(function(s, i) {
+        s.classList.toggle('active', i === idx);
+        s.classList.toggle('inactive', i !== idx);
+        s.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      });
+      videoSlots.forEach(function(v, i) {
+        v.classList.toggle('active', i === idx);
+        v.classList.toggle('inactive', i !== idx);
+        if (i === idx && vidEls[i]) vidEls[i].play().catch(function(){});
+        else if (vidEls[i]) vidEls[i].pause();
+      });
     }
-  });
-}
 
-steps.forEach((s, i) => {
-  s.addEventListener('click', () => activateStep(i));
-  s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') activateStep(i); });
-});
+    steps.forEach(function(s, i) {
+      s.addEventListener('click', function() { activateStep(i); });
+      s.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') activateStep(i);
+      });
+    });
 
-// Auto-play first video
-if (vidEls[0]) vidEls[0].play().catch(()=>{});
+    if (vidEls[0]) vidEls[0].play().catch(function(){});
 
-// ── Counter Animation ──
-const counters = document.querySelectorAll('.counter');
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const el = entry.target;
-    const target = +el.dataset.target;
-    let current = 0;
-    const step = target / 50;
-    const timer = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = Math.floor(current);
-      if (current >= target) {
-        el.textContent = target;
-        clearInterval(timer);
+    // ── Counter Animation ──
+    var counters = document.querySelectorAll('.counter');
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var target = +el.dataset.target;
+        var current = 0, stepVal = target / 50;
+        var timer = setInterval(function() {
+          current = Math.min(current + stepVal, target);
+          el.textContent = Math.floor(current);
+          if (current >= target) { el.textContent = target; clearInterval(timer); }
+        }, 28);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function(c) { obs.observe(c); });
+
+    // ── MOBILE MENU ──
+    var mobileMenu = document.getElementById('mobile-menu');
+    var hamburgerIcon = document.getElementById('hamburger-icon');
+    var closeIcon = document.getElementById('close-icon');
+    var mobileTrigger = document.getElementById('btn-mobile-menu-trigger');
+
+    function toggleMobileMenu() {
+      var isOpen = mobileMenu.classList.toggle('open');
+      if (mobileTrigger) mobileTrigger.setAttribute('aria-expanded', isOpen);
+      if (hamburgerIcon) hamburgerIcon.style.display = isOpen ? 'none' : '';
+      if (closeIcon) closeIcon.style.display = isOpen ? '' : 'none';
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    window.closeMobileMenu = function() {
+      mobileMenu.classList.remove('open');
+      if (hamburgerIcon) hamburgerIcon.style.display = '';
+      if (closeIcon) closeIcon.style.display = 'none';
+      document.body.style.overflow = '';
+    };
+
+    window.toggleMobSub = function(id, btn) {
+      var sub = document.getElementById(id);
+      var isOpen = sub.classList.toggle('mob-open');
+      btn.classList.toggle('mob-open', isOpen);
+    };
+
+    if (mobileTrigger) {
+      mobileTrigger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleMobileMenu();
+      });
+    }
+
+    // ── DESKTOP DROPDOWNS ──
+    document.querySelectorAll('.nav-dd-btn').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var ddId = this.getAttribute('data-dd');
+        var dd = document.getElementById(ddId);
+        var isOpen = dd.classList.contains('open');
+        document.querySelectorAll('.nav-dropdown').forEach(function(d) { d.classList.remove('open'); });
+        if (!isOpen) dd.classList.add('open');
+      });
+    });
+
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.nav-dropdown').forEach(function(d) { d.classList.remove('open'); });
+    });
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', function(e) {
+      if (mobileMenu && mobileMenu.classList.contains('open')) {
+        if (!mobileMenu.contains(e.target) && !mobileTrigger.contains(e.target)) {
+          window.closeMobileMenu();
+        }
       }
-    }, 28);
-    obs.unobserve(el);
-  });
-}, { threshold: 0.5 });
-counters.forEach(c => obs.observe(c));
+    });
+
+    // ── AUTH MODAL ──
+    var overlay = document.getElementById('auth-modal-overlay');
+
+    window.openModal = function(mode) {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      switchTab(mode || 'login');
+      clearAlert();
+    };
+
+    window.closeModal = function() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      clearAlert();
+    };
+
+    window.handleOverlayClick = function(e) {
+      if (e.target === overlay) window.closeModal();
+    };
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') window.closeModal();
+    });
+
+    // Login/Signup nav buttons
+    var btnLoginNav = document.getElementById('btn-login-nav');
+    var btnSignupNav = document.getElementById('btn-signup-nav');
+    if (btnLoginNav) btnLoginNav.addEventListener('click', function() { window.openModal('login'); });
+    if (btnSignupNav) btnSignupNav.addEventListener('click', function() { window.openModal('signup'); });
+
+    // Mobile login/signup buttons
+    document.querySelectorAll('.mob-open-login').forEach(function(b) {
+      b.addEventListener('click', function() { window.closeMobileMenu(); window.openModal('login'); });
+    });
+    document.querySelectorAll('.mob-open-signup').forEach(function(b) {
+      b.addEventListener('click', function() { window.closeMobileMenu(); window.openModal('signup'); });
+    });
+
+    window.switchTab = function(tab) {
+      var isLogin = tab === 'login';
+      var isForgot = tab === 'forgot';
+      var isSignup = tab === 'signup';
+
+      document.getElementById('tab-login').classList.toggle('active', isLogin || isForgot);
+      document.getElementById('tab-signup').classList.toggle('active', isSignup);
+
+      var formLogin = document.getElementById('form-login');
+      var formForgot = document.getElementById('form-forgot');
+      var formSignup = document.getElementById('form-signup');
+
+      formLogin.style.display = isLogin ? '' : 'none';
+      if (isForgot) { formForgot.classList.remove('hidden'); } else { formForgot.classList.add('hidden'); }
+      if (isSignup) { formSignup.classList.remove('hidden'); } else { formSignup.classList.add('hidden'); }
+
+      document.getElementById('auth-heading').textContent = 'Start Building.';
+      document.getElementById('auth-subheading').textContent = isSignup
+        ? 'Create your account'
+        : isForgot ? 'Reset your password'
+        : 'Log in to your account';
+
+      var footer = document.getElementById('auth-footer-switch');
+      if (isSignup) {
+        footer.innerHTML = 'Already have an account? <button onclick="switchTab(\'login\')">Log in</button>';
+      } else {
+        footer.innerHTML = 'Don\'t have an account? <button onclick="switchTab(\'signup\')">Sign up</button>';
+      }
+      clearAlert();
+    };
+
+    window.showForgot = function() { window.switchTab('forgot'); };
+    window.backToLogin = function() { window.switchTab('login'); };
+
+    function clearAlert() {
+      var a = document.getElementById('auth-alert');
+      a.className = 'auth-alert'; a.textContent = '';
+    }
+    window.clearAlert = clearAlert;
+
+    function showAlert(msg, type) {
+      type = type || 'err';
+      var a = document.getElementById('auth-alert');
+      a.className = 'auth-alert show ' + type; a.textContent = msg;
+    }
+
+    function clearFieldErr(id) {
+      var el = document.getElementById(id);
+      if (el) { el.textContent = ''; el.classList.remove('show'); }
+      var inputId = id.replace('err-', '');
+      var input = document.getElementById(inputId);
+      if (input) input.classList.remove('err');
+    }
+
+    function setFieldErr(id, msg) {
+      var el = document.getElementById(id);
+      if (el) { el.textContent = msg; el.classList.add('show'); }
+      var inputId = id.replace('err-', '');
+      var input = document.getElementById(inputId);
+      if (input) input.classList.add('err');
+    }
+
+    // ── LOGIN FORM ──
+    window.submitLogin = function(e) {
+      e.preventDefault();
+      clearAlert();
+      ['err-login-email','err-login-password'].forEach(clearFieldErr);
+      var email = document.getElementById('login-email').value.trim();
+      var password = document.getElementById('login-password').value;
+      var valid = true;
+      if (!email) { setFieldErr('err-login-email', 'Email is required'); valid = false; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldErr('err-login-email', 'Enter a valid email address'); valid = false; }
+      if (!password) { setFieldErr('err-login-password', 'Password is required'); valid = false; }
+      if (!valid) return;
+
+      var btn = e.target.querySelector('.btn-submit');
+      btn.textContent = 'Signing in…'; btn.disabled = true;
+
+      var formData = new FormData();
+      formData.append('action', 'login');
+      formData.append('email', email);
+      formData.append('password', password);
+
+      fetch('api.php', { method: 'POST', body: formData })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          btn.textContent = 'Continue with email'; btn.disabled = false;
+          if (data.success) {
+            showAlert('Login successful! Welcome back, ' + data.name + '.', 'ok');
+            setTimeout(function() { window.closeModal(); }, 1500);
+          } else {
+            showAlert(data.message || 'Invalid email or password.', 'err');
+          }
+        })
+        .catch(function() {
+          btn.textContent = 'Continue with email'; btn.disabled = false;
+          showAlert('Could not connect to server. Please try again.', 'err');
+        });
+    };
+
+    // ── FORGOT PASSWORD ──
+    window.submitForgot = function() {
+      clearAlert();
+      clearFieldErr('err-forgot-email');
+      var email = document.getElementById('forgot-email').value.trim();
+      if (!email) { setFieldErr('err-forgot-email', 'Email is required'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldErr('err-forgot-email', 'Enter a valid email address'); return; }
+
+      var formData = new FormData();
+      formData.append('action', 'forgot');
+      formData.append('email', email);
+
+      fetch('api.php', { method: 'POST', body: formData })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          showAlert(data.message || ('Reset link sent to ' + email + '. Check your inbox.'), 'ok');
+        })
+        .catch(function() {
+          showAlert('Reset link sent to ' + email + '. Check your inbox.', 'ok');
+        });
+    };
+
+    // ── SIGNUP FORM ──
+    window.submitSignup = function(e) {
+      e.preventDefault();
+      clearAlert();
+      ['err-su-name','err-su-email','err-su-phone','err-su-password','err-su-confirm'].forEach(clearFieldErr);
+
+      var name = document.getElementById('su-name').value.trim();
+      var email = document.getElementById('su-email').value.trim();
+      var phone = document.getElementById('su-phone').value.trim();
+      var password = document.getElementById('su-password').value;
+      var confirm = document.getElementById('su-confirm').value;
+      var valid = true;
+
+      if (!name) { setFieldErr('err-su-name', 'Full name is required'); valid = false; }
+      if (!email) { setFieldErr('err-su-email', 'Email is required'); valid = false; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldErr('err-su-email', 'Enter a valid email address'); valid = false; }
+      if (!phone) { setFieldErr('err-su-phone', 'Phone number is required'); valid = false; }
+      if (!password) { setFieldErr('err-su-password', 'Password is required'); valid = false; }
+      else if (password.length < 8) { setFieldErr('err-su-password', 'Minimum 8 characters required'); valid = false; }
+      if (!confirm) { setFieldErr('err-su-confirm', 'Please confirm your password'); valid = false; }
+      else if (password && confirm !== password) { setFieldErr('err-su-confirm', 'Passwords do not match'); valid = false; }
+      if (!valid) return;
+
+      var btn = e.target.querySelector('.btn-submit');
+      btn.textContent = 'Creating account…'; btn.disabled = true;
+
+      var formData = new FormData();
+      formData.append('action', 'signup');
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('phone', phone);
+      formData.append('password', password);
+
+      fetch('api.php', { method: 'POST', body: formData })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          btn.textContent = 'Create account'; btn.disabled = false;
+          if (data.success) {
+            showAlert('Account created! Welcome, ' + name + '!', 'ok');
+            setTimeout(function() { window.closeModal(); }, 1500);
+          } else {
+            showAlert(data.message || 'Signup failed. Please try again.', 'err');
+          }
+        })
+        .catch(function() {
+          btn.textContent = 'Create account'; btn.disabled = false;
+          showAlert('Could not connect to server. Please try again.', 'err');
+        });
+    };
+
+    window.oauthClick = function(provider) {
+      showAlert(provider + ' OAuth requires backend configuration. Use email for now.', 'err');
+    };
+
+  } // end init()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 </script>
 </body>
 </html>
