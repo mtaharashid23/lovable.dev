@@ -1,0 +1,98 @@
+/* ============================================================
+   style.css — Base Reset, Font, & Tailwind-like Variables
+   Matches original lovable.dev CSS structure
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: 'Camera Plain Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: inherit;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5,h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+button, input, select, textarea {
+  font-family: inherit; font-size: 100%; font-weight: inherit;
+  line-height: inherit; color: inherit; margin: 0; padding: 0;
+}
+button { cursor: pointer; background: none; border: none; }
+img { display: block; max-width: 100%; }
+video { display: block; }
+textarea { resize: none; }
+
+/* =============================================
+   ROOT CSS VARIABLES — DARK THEME (Original)
+   Matches lovable.dev dark mode exactly
+   ============================================= */
+:root, .dark {
+  /* Core colors */
+  --background: 0 0% 11%;
+  --foreground: 45 40% 98%;
+  --card: 0 0% 5%;
+  --card-foreground: 45 40% 98%;
+  --popover: 0 0% 11%;
+  --popover-foreground: 45 40% 98%;
+  --primary: 45 40% 98%;
+  --primary-foreground: 0 0% 11%;
+  --secondary: 60 3% 15%;
+  --secondary-foreground: 45 40% 98%;
+  --muted: 60 3% 15%;
+  --muted-foreground: 40 9% 75%;
+  --muted-foreground-subtle: 40 9% 55%;
+  --border: 60 3% 15%;
+  --input: 60 1% 25%;
+  --ring: 47 10% 83%;
+  --muted-border: 60 1% 25%;
+  --muted-active: 60 1% 25%;
+  --muted-hover: 60 1% 37%;
+  --radius: 0.5rem;
+
+  /* Accent / brand */
+  --accent: 217 33% 22%;
+  --accent-foreground: 217 100% 72%;
+  --accent-primary: 217 75% 49%;
+  --affirmative-primary: 225 88% 53%;
+  --affirmative-primary-foreground: 215 100% 97%;
+  --destructive-primary: 0 95% 42%;
+
+  /* Actual resolved bg values for use in gradients */
+  --bg-resolved: #1c1c1c;
+  --fg-resolved: #fcfbf8;
+  --muted-resolved: #282826;
+  --muted-fg-resolved: #c2b99a;
+  --border-resolved: #2a2a26;
+}
+
+/* Background & text utility via CSS vars */
+html {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1c1c1c">
+<title>Lovable - Vibe Code Apps &amp; Websites with AI, Fast | AI App Builder</title>
+<meta name="description" content="Build apps, websites, and digital products faster using Lovable's no-code and AI-powered platform, no deep coding skills required.">
+<meta property="og:title" content="Lovable - Vibe Code Apps &amp; Websites with AI, Fast | AI App Builder">
+<meta property="og:image" content="https://lovable.dev/img/opengraph-image.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style2.css">
+<link rel="stylesheet" href="style3.css">
+<style>
+  /* Extra page-level fixes */
+  body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  main { overflow-x: clip; }
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .items-center { align-items: center; }
+  .justify-center { justify-content: center; }
+  .gap-20 { gap: 5rem; }
+  .gap-40 { gap: 10rem; }
+  .w-full { width: 100%; }
+  .min-h-screen { min-height: 100vh; }
+</style>
+</head>
+<body class="flex min-h-dvh flex-col" style="background:hsl(0,0%,11%);color:hsl(45,40%,98%);font-family:'Inter',ui-sans-serif,system-ui,sans-serif">
+
+<!-- ══════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <!-- Logo (desktop + mobile) -->
+    <div style="display:flex;align-items:center;gap:2rem">
+      <a class="nav-logo" href="/" aria-label="Go to dashboard">
+        <!-- Lovable SVG wordmark (dark mode, white text) -->
+        <svg viewBox="0 0 755 129" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:22px;flex-shrink:0;color:#FCFBF8" color="#FCFBF8">
+          <path fill="currentColor" d="M303.603 30.94c9.149 0 17.163 1.982 24.04 5.945 6.876 3.963 12.18 9.616 15.91 16.959 3.788 7.285 5.682 15.852 5.682 25.7 0 9.85-1.894 18.447-5.682 25.79-3.73 7.343-9.034 12.996-15.91 16.959-6.877 3.963-14.891 5.944-24.04 5.944-9.15 0-17.193-1.981-24.128-5.944-6.877-3.963-12.21-9.616-15.998-16.959-3.73-7.343-5.595-15.94-5.595-25.79 0-9.848 1.865-18.415 5.595-25.7 3.788-7.343 9.121-12.996 15.998-16.96 6.935-3.962 14.978-5.944 24.128-5.944Zm176.168 0c8.683 0 16.026 1.428 22.029 4.284 6.002 2.797 10.519 6.818 13.55 12.063 3.088 5.245 4.633 11.511 4.633 18.796v38.464c0 4.138.292 7.984.874 11.539.641 3.497 1.545 5.712 2.71 6.644v2.972H496.03c-.641-2.506-1.136-5.332-1.486-8.479-.116-1.04-.214-2.1-.298-3.178a32.537 32.537 0 0 1-2.149 2.828c-2.914 3.438-6.674 6.207-11.278 8.305-4.545 2.039-9.732 3.059-15.56 3.059-5.77 0-10.957-1.136-15.561-3.409-4.546-2.273-8.13-5.507-10.753-9.703-2.564-4.254-3.846-9.208-3.846-14.861 0-8.626 2.535-15.211 7.605-19.757 5.07-4.604 12.385-7.605 21.942-9.004l15.999-2.273c3.205-.467 5.74-1.05 7.605-1.749 1.865-.699 3.234-1.632 4.108-2.797.875-1.224 1.312-2.768 1.312-4.633 0-1.923-.524-3.672-1.573-5.245-.991-1.632-2.507-2.915-4.546-3.847-1.982-.99-4.4-1.486-7.256-1.486-4.546 0-8.189 1.195-10.928 3.585-2.739 2.33-4.225 5.536-4.458 9.615h-27.362c.233-6.178 2.098-11.656 5.595-16.435 3.555-4.837 8.479-8.596 14.773-11.277 6.294-2.68 13.58-4.02 21.856-4.02Zm78.465 15.936a31.342 31.342 0 0 1 3.148-4.92c2.797-3.556 6.206-6.267 10.227-8.132 4.022-1.923 8.538-2.884 13.55-2.884 7.518 0 14.046 1.952 19.582 5.857 5.537 3.905 9.792 9.529 12.764 16.872 2.972 7.285 4.458 15.94 4.458 25.964 0 9.965-1.516 18.62-4.546 25.963-3.031 7.285-7.372 12.879-13.025 16.784-5.595 3.905-12.151 5.857-19.669 5.857-5.012 0-9.5-.873-13.463-2.622-3.905-1.748-7.227-4.371-9.966-7.868a31.218 31.218 0 0 1-3.321-5.4v13.355h-26.227V.342h26.488v46.534ZM710.451 30.94c8.567 0 16.173 1.865 22.817 5.595 6.643 3.73 11.802 9.15 15.473 16.26 3.73 7.11 5.595 15.619 5.595 25.526 0 3.555-.03 6.382-.088 8.48h-63.814c.251 4.09 1.038 7.645 2.359 10.665 1.632 3.73 3.963 6.556 6.993 8.479 3.031 1.865 6.615 2.798 10.753 2.798 4.546 0 8.305-1.166 11.277-3.497 2.972-2.389 4.838-5.74 5.595-10.053h26.487c-.815 6.761-3.117 12.618-6.905 17.572-3.73 4.953-8.713 8.771-14.949 11.452-6.236 2.681-13.492 4.02-21.768 4.02-9.324 0-17.425-1.777-24.302-5.332-6.877-3.613-12.239-9.033-16.085-16.259-3.788-7.227-5.682-16.173-5.682-26.838 0-10.14 1.981-18.883 5.944-26.226 3.963-7.401 9.441-13.026 16.435-16.872 6.993-3.846 14.949-5.77 23.865-5.77Zm-502.536 69.546h32.087c23.362 0 20.196 25.163 20.189 25.216h-79.726V.342h27.45v100.144Zm185.126-2.03 19.101-64.981h27.362l-31.908 92.227h-29.46l-33.132-92.227h28.148l19.889 64.981Zm263.245 27.246h-26.488V.342h26.488v125.36ZM493.845 80.731a13.951 13.951 0 0 1-3.06 1.961c-2.04.991-4.808 1.836-8.305 2.536l-6.731 1.311c-4.487.874-7.868 2.214-10.141 4.02-2.214 1.807-3.322 4.343-3.322 7.606s1.195 5.857 3.584 7.78c2.39 1.924 5.45 2.886 9.18 2.886 3.73 0 7.022-.816 9.878-2.448 2.855-1.69 5.041-4.021 6.556-6.993 1.574-2.972 2.361-6.353 2.361-10.141v-8.518Zm82.662-29.597c-3.905 0-7.256 1.194-10.053 3.584-2.739 2.33-4.808 5.653-6.207 9.966-1.399 4.254-2.098 9.237-2.098 14.949 0 5.77.699 10.782 2.098 15.036s3.468 7.547 6.207 9.878c2.797 2.331 6.148 3.497 10.053 3.497 3.963 0 7.285-1.166 9.966-3.497 2.739-2.331 4.778-5.624 6.119-9.878 1.398-4.254 2.098-9.267 2.098-15.036 0-5.77-.7-10.782-2.098-15.036-1.341-4.255-3.38-7.548-6.119-9.88-2.681-2.389-6.003-3.583-9.966-3.583Zm-272.904.088c-3.847 0-7.169 1.078-9.966 3.234-2.739 2.098-4.838 5.274-6.295 9.528-1.457 4.196-2.185 9.383-2.185 15.56 0 6.178.728 11.395 2.185 15.65 1.457 4.254 3.556 7.459 6.295 9.616 2.797 2.097 6.119 3.146 9.966 3.146 3.846 0 7.138-1.049 9.877-3.146 2.74-2.157 4.837-5.334 6.294-9.53 1.457-4.254 2.186-9.5 2.186-15.735 0-9.266-1.602-16.289-4.808-21.068-3.205-4.837-7.722-7.255-13.549-7.255Zm406.237-1.137c-3.905 0-7.343.962-10.316 2.885-2.914 1.865-5.187 4.662-6.819 8.392-.893 2.117-1.532 4.477-1.918 7.081h36.494c-.261-3.3-.917-6.156-1.969-8.567-1.34-3.264-3.321-5.712-5.944-7.344-2.622-1.631-5.799-2.447-9.528-2.447Z"/>
+          <mask id="lm-b" width="124" height="126" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha">
+            <path fill="url(#lm-a)" fill-rule="evenodd" d="M37.3.343c20.43 0 36.991 16.605 36.991 37.088v14.095h12.31c20.43 0 36.991 16.605 36.991 37.088s-16.561 37.088-36.99 37.088H.31V37.431C.31 16.948 16.87.343 37.3.343Z" clip-rule="evenodd"/>
+          </mask>
+          <g mask="url(#lm-b)">
+            <g filter="url(#lm-c)"><circle cx="54.389" cy="67.257" r="83.452" fill="#4B73FF"/></g>
+            <g filter="url(#lm-d)"><ellipse cx="63.557" cy="21.462" fill="#FF66F4" rx="106.879" ry="83.452"/></g>
+            <g filter="url(#lm-e)"><ellipse cx="80.992" cy="5.757" fill="#FF0105" rx="83.452" ry="73.289"/></g>
+            <g filter="url(#lm-f)"><circle cx="65.043" cy="21.442" r="50.188" fill="#FE7B02"/></g>
+          </g>
+          <defs>
+            <filter id="lm-c" width="241.704" height="241.704" x="-66.463" y="-53.596" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur" stdDeviation="18.7"/></filter>
+            <filter id="lm-d" width="288.559" height="241.704" x="-80.723" y="-99.39" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur" stdDeviation="18.7"/></filter>
+            <filter id="lm-e" width="241.704" height="221.378" x="-39.86" y="-104.931" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur" stdDeviation="18.7"/></filter>
+            <filter id="lm-f" width="175.176" height="175.176" x="-22.545" y="-66.146" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur" stdDeviation="18.7"/></filter>
+            <linearGradient id="lm-a" x1="41.797" x2="79.356" y1="22.372" y2="125.655" gradientUnits="userSpaceOnUse"><stop offset=".025" stop-color="#FF8E63"/><stop offset=".56" stop-color="#FF7EB0"/><stop offset=".95" stop-color="#4B73FF"/></linearGradient>
+          </defs>
+        </svg>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav aria-label="Main" class="nav-links" style="list-style:none">
+        <li><button style="display:inline-flex;align-items:center;gap:.25rem;font-size:.875rem;color:hsl(var(--foreground));background:none;border:none;cursor:pointer">Solutions<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="chev" style="width:1rem;height:1rem;transition:transform 200ms" aria-hidden="true"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg></button></li>
+        <li><button style="display:inline-flex;align-items:center;gap:.25rem;font-size:.875rem;color:hsl(var(--foreground));background:none;border:none;cursor:pointer">Resources<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="chev" style="width:1rem;height:1rem;transition:transform 200ms" aria-hidden="true"><path fill="currentColor" d="M12.63 15.775a1 1 0 0 1-1.337-.068l-5-5a1 1 0 1 1 1.414-1.414L12 13.586l4.293-4.293a1 1 0 1 1 1.414 1.414l-5 5z"/></svg></button></li>
+        <li><a href="/enterprise-landing" style="font-size:.875rem;color:hsl(var(--foreground))">Enterprise</a></li>
+        <li><a href="/pricing" style="font-size:.875rem;color:hsl(var(--foreground))">Pricing</a></li>
+        <li><a href="/community" style="font-size:.875rem;color:hsl(var(--foreground))">Community</a></li>
+        <li><a href="/security" style="font-size:.875rem;color:hsl(var(--foreground))">Security</a></li>
+      </nav>
+    </div>
+
+    <!-- Right buttons -->
+    <div class="nav-right">
+      <div style="display:flex;gap:.5rem">
+        <button class="btn-login hidden-mobile" id="login-link" type="button">Log in</button>
+        <button class="btn-getstarted" id="signup-link" type="button">Get started</button>
+      </div>
+      <!-- Mobile menu icon -->
+      <button class="btn-mobile-menu hidden-desktop" type="button" aria-expanded="false" aria-label="Open navigation menu" id="mobile-nav-trigger">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem" aria-hidden="true"><path fill="currentColor" d="M12 17.25a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5zm9-6a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5zm0-6a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1 0-1.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════════ -->
+<main style="overflow-x:clip">
+
+  <!-- ── HERO ── -->
+  <section class="hero" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;padding:20vh 1.5rem 24vh;text-align:center">
+
+    <!-- Background pulse image -->
+    <div class="hero-bg-wrap" aria-hidden="true">
+      <div class="hero-bg-inner">
+        <div class="hero-bg-blur">
+          <div class="hero-bg-img-wrap">
+            <img class="hero-bg-img" loading="eager" fetchpriority="high"
+              src="https://lovable.dev/cdn-cgi/image/width=3840,f=auto,fit=scale-down,quality=50/_next/static/media/pulse.fce1a5cc.webp"
+              alt=""
+              srcset="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down,quality=50/_next/static/media/pulse.fce1a5cc.webp 640w,
+                      https://lovable.dev/cdn-cgi/image/width=1080,f=auto,fit=scale-down,quality=50/_next/static/media/pulse.fce1a5cc.webp 1080w,
+                      https://lovable.dev/cdn-cgi/image/width=1920,f=auto,fit=scale-down,quality=50/_next/static/media/pulse.fce1a5cc.webp 1920w,
+                      https://lovable.dev/cdn-cgi/image/width=3840,f=auto,fit=scale-down,quality=50/_next/static/media/pulse.fce1a5cc.webp 3840w"
+              sizes="min(200vw, 1200px)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero text -->
+    <div class="hero-content" style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;width:100%">
+      <div style="position:relative;margin-bottom:1rem;display:flex;flex-direction:column;align-items:center;padding:0 1rem;text-align:center">
+        <h2 class="hero-heading">
+          <span style="padding-top:0.125rem;letter-spacing:-0.025em">Build something <span>Lovable</span></span>
+        </h2>
+        <p class="hero-subtext">Create apps and websites by chatting with AI</p>
+      </div>
+
+      <!-- Chat input -->
+      <div class="chat-input-wrap" style="width:100%;max-width:48rem">
+        <div style="position:relative;width:100%">
+          <div style="display:flex;width:100%;flex-direction:column;align-items:center">
+            <div style="position:relative;width:100%;height:100%">
+              <form id="chat-input" class="chat-form">
+                <div style="min-width:0;width:100%">
+                  <div>
+                    <div style="position:relative;display:flex;flex:1;align-items:center">
+                      <textarea class="chat-textarea" id="chatinput"
+                        placeholder="Ask Lovable to create a blog about..."
+                        maxlength="50000" spellcheck="false"
+                        style="height:80px"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="chat-actions">
+                  <!-- Plus button -->
+                  <button class="btn-plus" type="button" aria-label="Additional actions" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="100%" height="100%" style="width:1.25rem;height:1.25rem" aria-hidden="true"><path fill="currentColor" d="M11.25 20v-7.25H4a.75.75 0 0 1 0-1.5h7.25V4a.75.75 0 0 1 1.5 0v7.25H20a.75.75 0 0 1 0 1.5h-7.25V20a.75.75 0 0 1-1.5 0"/></svg>
+                  </button>
+                  <!-- Right actions -->
+                  <div class="chat-right-actions">
+                    <button class="btn-plan" type="button" aria-label="Disable plan mode" aria-pressed="true" disabled>
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1rem;height:1rem" aria-hidden="true"><path fill="currentColor" d="M3.752 7a2.25 2.25 0 0 1 2.25-2.25h12A2.25 2.25 0 0 1 20.252 7v8a2.25 2.25 0 0 1-2.25 2.25h-1a.75.75 0 0 0-.75.75v1.676l-3.864-2.319-.09-.046a.8.8 0 0 0-.296-.061h-6A2.25 2.25 0 0 1 3.752 15zm-1.5 8a3.75 3.75 0 0 0 3.75 3.75h5.792l4.822 2.894A.75.75 0 0 0 17.752 21v-2.25h.25a3.75 3.75 0 0 0 3.75-3.75V7a3.75 3.75 0 0 0-3.75-3.75h-12A3.75 3.75 0 0 0 2.252 7z"/></svg>
+                    </button>
+                    <button class="btn-mic" type="button" aria-label="Start voice recording" disabled>
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1rem;height:1rem" aria-hidden="true"><path fill="currentColor" d="M11.25 21v-2.286a8.25 8.25 0 0 1-7.5-8.214.75.75 0 0 1 1.5 0 6.75 6.75 0 0 0 13.5 0 .75.75 0 0 1 1.5 0 8.25 8.25 0 0 1-7.5 8.214V21a.75.75 0 0 1-1.5 0m4-14a3.25 3.25 0 0 0-6.5 0v3a3.25 3.25 0 0 0 6.5 0zm1.5 3a4.75 4.75 0 1 1-9.5 0V7a4.75 4.75 0 0 1 9.5 0z"/></svg>
+                    </button>
+                    <button class="btn-send" type="submit" id="chatinput-send-message-button" disabled>
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem" aria-hidden="true"><path fill="currentColor" d="M11 19V7.415l-3.293 3.293a1 1 0 1 1-1.414-1.414l5-5 .074-.067a1 1 0 0 1 1.34.067l5 5a1 1 0 1 1-1.414 1.414L13 7.415V19a1 1 0 1 1-2 0"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRUST / LOGOS ── -->
+  <div class="container">
+    <section class="trust-section" style="max-width:80rem;margin:0 auto;padding:5rem 1.5rem 0">
+      <p class="trust-label" style="margin-bottom:1rem;text-align:center;color:hsl(var(--foreground))">Teams from top companies build with Lovable</p>
+      <div style="display:flex;width:100%;justify-content:center">
+        <div class="logos-marquee-wrap">
+          <div class="logos-marquee-inner">
+            <div class="logos-track">
+              <!-- Row 1 -->
+              <div class="logos-row" aria-hidden="true">
+                <!-- HCA logo -->
+                <svg viewBox="0 0 86 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><path d="M2.31362 2.50215V21.9282C2.31339 22.1735 2.4329 22.2725 2.64446 22.259H5.98409C6.31031 22.2747 6.35449 22.1056 6.34302 21.9001V14.2626C6.32592 13.9536 6.489 13.9558 6.65046 13.9552H15.2227C15.4156 13.9536 15.5569 14.0206 15.5512 14.2837V21.8658C15.5498 22.1656 15.7156 22.2565 15.9487 22.2633H19.1678C19.3996 22.2709 19.5564 22.1829 19.5476 21.8835V2.51463C19.5665 2.17648 19.3875 2.09025 19.133 2.10001H15.8844C15.6017 2.10202 15.5036 2.24433 15.5148 2.46962V9.918C15.5325 10.2176 15.38 10.2468 15.2002 10.2326H6.59583C6.38447 10.245 6.31427 10.1385 6.32618 9.96292V2.42724C6.30518 2.15913 6.15656 2.1303 6.00532 2.10638H2.6507C2.4321 2.12087 2.3087 2.24059 2.31362 2.50215Z" fill="currentColor"/></svg>
+                <!-- Zendesk -->
+                <svg viewBox="0 0 135 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><path d="M93.7027 22.231C93.3595 19.8284 91.8149 18.1122 89.0691 18.1122C86.4948 18.1122 84.607 19.6568 84.0922 22.231H93.7027ZM89.4123 29.2673C91.6433 29.2673 93.1879 28.4092 94.2176 27.3795L96.6202 29.9538C95.0756 31.4983 92.8446 32.6997 89.4123 32.6997C83.5773 32.6997 79.8018 28.9241 79.8018 23.604C79.8018 18.4555 83.7489 14.5083 88.7258 14.5083C94.5608 14.5083 97.6499 18.9703 97.4783 24.9769H84.0922C84.607 27.7228 86.3232 29.2673 89.4123 29.2673ZM0 29.0957L10.4686 18.4555H0.171617V15.0231H15.2739V18.4555L4.80527 29.0957H15.4455V32.528H0V29.0957ZM47.023 14.6799C42.5609 14.6799 38.957 17.5974 38.957 22.231V32.3564H42.7326V22.7459C42.7326 19.8284 44.2771 18.1122 47.1946 18.1122C50.1121 18.1122 51.3134 19.8284 51.3134 22.7459V32.3564H55.0889V22.231C55.0889 17.5974 51.3134 14.6799 47.023 14.6799Z" fill="currentColor"/></svg>
+                <!-- Uber -->
+                <svg viewBox="0 0 72 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><g clip-path="url(#ub)"><path d="M3.55845 22.611V7.91504H0V22.7958C0 28.3877 3.92816 32.0847 9.01165 32.0847C11.5072 32.0847 13.6792 31.1143 15.2967 29.4506V31.6688H18.8089V7.91504H15.2505V22.611C15.2505 26.4005 12.7087 28.9422 9.42757 28.9422C6.10019 28.896 3.55845 26.4467 3.55845 22.611ZM22.3212 31.715H25.6948V29.543C27.266 31.1605 29.4843 32.131 31.8874 32.131C36.9709 32.131 40.9915 28.1104 40.9915 23.0731C40.9915 18.0358 36.9709 14.0152 31.8874 14.0152C29.4843 14.0152 27.3122 14.9857 25.741 16.6032V7.91504H22.3212V31.715Z" fill="currentColor"/></g><defs><clipPath id="ub"><rect width="72.0008" height="24.1697" fill="white" transform="translate(0 7.91516)"/></clipPath></defs></svg>
+                <!-- Microsoft -->
+                <svg class="fill-background" viewBox="0 0 178 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><path d="M178 18.1901V15.0597H174.113V10.1931L173.982 10.2334L170.33 11.3506L170.258 11.3724V15.0599H164.495V13.0056C164.495 12.0491 164.709 11.3172 165.131 10.829C165.549 10.3467 166.148 10.1015 166.912 10.1015C167.461 10.1015 168.029 10.2308 168.601 10.4858L168.745 10.5499V7.25315L168.677 7.22836C168.143 7.03654 167.418 6.93994 166.518 6.93994C165.384 6.93994 164.354 7.18669 163.455 7.67571C162.556 8.16541 161.849 8.8645 161.354 9.75334C160.86 10.6411 160.61 11.6665 160.61 12.8013V15.0597H157.903V18.1901H160.61V31.3779H164.495V18.1901H170.258V26.5707C170.258 30.0222 171.887 31.7713 175.097 31.7713C175.625 31.7713 176.18 31.7095 176.747 31.5885C177.324 31.4641 177.718 31.34 177.949 31.2074L178 31.1771V28.0178L177.842 28.1223C177.631 28.2628 177.369 28.3776 177.061 28.4631C176.751 28.55 176.493 28.5936 176.293 28.5936C175.541 28.5936 174.984 28.3909 174.639 27.9909C174.29 27.5873 174.113 26.8815 174.113 25.8942V18.1901H178Z" fill="currentColor"/><path d="M18.0571 19.0564H0V0.999268H18.0571V19.0564Z" fill="currentColor"/><path d="M37.9943 19.0564H19.9375V0.999268H37.9943V19.0564Z" fill="currentColor"/><path d="M18.0566 39.0003H0V20.9434H18.0566V39.0003Z" fill="currentColor"/><path d="M37.9943 39.0003H19.9375V20.9434H37.9943V39.0003Z" fill="currentColor"/></svg>
+                <!-- ElevenLabs -->
+                <svg viewBox="0 0 171 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><g clip-path="url(#el)"><path d="M60.6863 10.9554H56.3361L61.5927 27.1664H66.2743L71.5308 10.9539H67.1807L63.8895 23.1668L60.6863 10.9554ZM0 5.52869H4.5012V27.165H0V5.52869ZM8.94227 5.52869H13.442V27.165H8.94373L8.94227 5.52869ZM17.8816 5.52869H31.2033V9.13522H22.3828V14.2847H30.5991V17.8927H22.3828V23.5584H31.2033V27.1664H17.8816V5.52869ZM33.9533 5.52869H38.2111V27.165H33.9533V5.52869Z" fill="currentColor"/></g><defs><clipPath id="el"><rect width="170.133" height="22" fill="white" transform="translate(0 5.52869)"/></clipPath></defs></svg>
+                <!-- HubSpot -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 96 34" style="fill:hsl(var(--background));height:2rem"><path fill="currentColor" d="M10.327 18.334H3.325V25.8H0V7.379h3.325v7.718h7.002V7.38h3.325v18.419h-3.325v-7.465ZM24.291 19.845c0 1.534-1.235 2.782-2.75 2.782-1.516 0-2.75-1.248-2.75-2.782v-7.89h-3.148v7.89c0 3.291 2.646 5.968 5.898 5.968s5.897-2.677 5.897-5.968v-7.89h-3.147v7.89Z"/></svg>
+              </div>
+              <!-- Row 2 (duplicate for infinite scroll) -->
+              <div class="logos-row" aria-hidden="true">
+                <svg viewBox="0 0 86 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><path d="M2.31362 2.50215V21.9282C2.31339 22.1735 2.4329 22.2725 2.64446 22.259H5.98409C6.31031 22.2747 6.35449 22.1056 6.34302 21.9001V14.2626C6.32592 13.9536 6.489 13.9558 6.65046 13.9552H15.2227C15.4156 13.9536 15.5569 14.0206 15.5512 14.2837V21.8658C15.5498 22.1656 15.7156 22.2565 15.9487 22.2633H19.1678C19.3996 22.2709 19.5564 22.1829 19.5476 21.8835V2.51463C19.5665 2.17648 19.3875 2.09025 19.133 2.10001H15.8844C15.6017 2.10202 15.5036 2.24433 15.5148 2.46962V9.918C15.5325 10.2176 15.38 10.2468 15.2002 10.2326H6.59583C6.38447 10.245 6.31427 10.1385 6.32618 9.96292V2.42724C6.30518 2.15913 6.15656 2.1303 6.00532 2.10638H2.6507C2.4321 2.12087 2.3087 2.24059 2.31362 2.50215Z" fill="currentColor"/></svg>
+                <svg viewBox="0 0 135 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><path d="M93.7027 22.231C93.3595 19.8284 91.8149 18.1122 89.0691 18.1122C86.4948 18.1122 84.607 19.6568 84.0922 22.231H93.7027ZM89.4123 29.2673C91.6433 29.2673 93.1879 28.4092 94.2176 27.3795L96.6202 29.9538C95.0756 31.4983 92.8446 32.6997 89.4123 32.6997C83.5773 32.6997 79.8018 28.9241 79.8018 23.604C79.8018 18.4555 83.7489 14.5083 88.7258 14.5083C94.5608 14.5083 97.6499 18.9703 97.4783 24.9769H84.0922C84.607 27.7228 86.3232 29.2673 89.4123 29.2673ZM0 29.0957L10.4686 18.4555H0.171617V15.0231H15.2739V18.4555L4.80527 29.0957H15.4455V32.528H0V29.0957ZM47.023 14.6799C42.5609 14.6799 38.957 17.5974 38.957 22.231V32.3564H42.7326V22.7459C42.7326 19.8284 44.2771 18.1122 47.1946 18.1122C50.1121 18.1122 51.3134 19.8284 51.3134 22.7459V32.3564H55.0889V22.231C55.0889 17.5974 51.3134 14.6799 47.023 14.6799Z" fill="currentColor"/></svg>
+                <svg viewBox="0 0 72 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><g clip-path="url(#ub2)"><path d="M3.55845 22.611V7.91504H0V22.7958C0 28.3877 3.92816 32.0847 9.01165 32.0847C11.5072 32.0847 13.6792 31.1143 15.2967 29.4506V31.6688H18.8089V7.91504H15.2505V22.611C15.2505 26.4005 12.7087 28.9422 9.42757 28.9422C6.10019 28.896 3.55845 26.4467 3.55845 22.611ZM22.3212 31.715H25.6948V29.543C27.266 31.1605 29.4843 32.131 31.8874 32.131C36.9709 32.131 40.9915 28.1104 40.9915 23.0731C40.9915 18.0358 36.9709 14.0152 31.8874 14.0152C29.4843 14.0152 27.3122 14.9857 25.741 16.6032V7.91504H22.3212V31.715Z" fill="currentColor"/></g><defs><clipPath id="ub2"><rect width="72.0008" height="24.1697" fill="white" transform="translate(0 7.91516)"/></clipPath></defs></svg>
+                <svg class="fill-background" viewBox="0 0 178 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><path d="M18.0571 19.0564H0V0.999268H18.0571V19.0564Z" fill="currentColor"/><path d="M37.9943 19.0564H19.9375V0.999268H37.9943V19.0564Z" fill="currentColor"/><path d="M18.0566 39.0003H0V20.9434H18.0566V39.0003Z" fill="currentColor"/><path d="M37.9943 39.0003H19.9375V20.9434H37.9943V39.0003Z" fill="currentColor"/></svg>
+                <svg viewBox="0 0 171 34" fill="none" xmlns="http://www.w3.org/2000/svg" style="fill:hsl(var(--background));height:2rem"><g clip-path="url(#el2)"><path d="M0 5.52869H4.5012V27.165H0V5.52869ZM8.94227 5.52869H13.442V27.165H8.94373L8.94227 5.52869ZM17.8816 5.52869H31.2033V9.13522H22.3828V14.2847H30.5991V17.8927H22.3828V23.5584H31.2033V27.1664H17.8816V5.52869ZM33.9533 5.52869H38.2111V27.165H33.9533V5.52869Z" fill="currentColor"/></g><defs><clipPath id="el2"><rect width="170.133" height="22" fill="white" transform="translate(0 5.52869)"/></clipPath></defs></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 96 34" style="fill:hsl(var(--background));height:2rem"><path fill="currentColor" d="M10.327 18.334H3.325V25.8H0V7.379h3.325v7.718h7.002V7.38h3.325v18.419h-3.325v-7.465Z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── MAIN SECTIONS ── -->
+  <div class="container" style="max-width:1280px;margin:0 auto;padding:0 1.5rem">
+    <div style="display:flex;flex-direction:column;gap:5rem;padding-bottom:10rem">
+
+      <!-- ── MEET LOVABLE ── -->
+      <section>
+        <h2 class="section-title" style="margin-bottom:2.5rem">
+          <span class="gradient-text-animate">Meet Lovable</span>
+        </h2>
+        <div class="meet-grid">
+          <!-- Video column -->
+          <div class="meet-video-col" id="meet-video-area">
+            <div class="meet-video-slot active" id="video-0">
+              <div style="overflow:hidden;border-radius:1rem">
+                <video muted playsinline class="w-full" preload="none" aria-label="Start with an idea" id="vid0" style="width:100%;object-fit:cover;border-radius:1rem">
+                  <source src="https://storage.googleapis.com/lovable-assets/videos/homepage/scene-1.mov" type="video/quicktime">
+                  <source src="https://storage.googleapis.com/lovable-assets/videos/homepage/scene-1.webm" type="video/webm">
+                </video>
+              </div>
+            </div>
+            <div class="meet-video-slot inactive" id="video-1">
+              <div style="overflow:hidden;border-radius:1rem">
+                <video muted playsinline preload="none" aria-label="Watch it come to life" id="vid1" style="width:100%;object-fit:cover;border-radius:1rem"
+                  poster="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/img/homepage/scene-2-poster.webp">
+                  <source src="https://storage.googleapis.com/lovable-assets/videos/homepage/scene-2.mov" type="video/quicktime">
+                  <source src="https://storage.googleapis.com/lovable-assets/videos/homepage/scene-2.webm" type="video/webm">
+                </video>
+              </div>
+            </div>
+            <div class="meet-video-slot inactive" id="video-2">
+              <div style="overflow:hidden;border-radius:1rem">
+                <video muted playsinline preload="none" aria-label="Refine and ship" id="vid2" style="width:100%;object-fit:cover;border-radius:1rem"
+                  poster="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/img/homepage/scene-3-poster.webp">
+                  <source src="https://storage.googleapis.com/lovable-assets/videos/homepage/scene-3.mov" type="video/quicktime">
+                  <source src="https://storage.googleapis.com/lovable-assets/videos/homepage/scene-3.webm" type="video/webm">
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <!-- Steps column -->
+          <div class="meet-steps">
+            <div class="meet-step active" role="button" tabindex="0" aria-pressed="true" data-step="0">
+              <h3>Start with an idea</h3>
+              <p>Describe the app or website you want to create or drop in screenshots and docs</p>
+            </div>
+            <div class="meet-step inactive" role="button" tabindex="0" aria-pressed="false" data-step="1">
+              <h3>Watch it come to life</h3>
+              <p>See your vision transform into a working prototype in real-time as AI builds it for you</p>
+            </div>
+            <div class="meet-step inactive" role="button" tabindex="0" aria-pressed="false" data-step="2">
+              <h3>Refine and ship</h3>
+              <p>Iterate on your creation with simple feedback and deploy it to the world with one click</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DISCOVER TEMPLATES ── -->
+      <section>
+        <div class="section-row">
+          <div>
+            <h2 class="section-title" style="margin-bottom:.625rem">
+              Discover <span class="gradient-text-animate">templates</span>
+            </h2>
+            <p class="section-sub">Start your next project with a template</p>
+          </div>
+          <a class="view-all-btn" href="https://lovable.dev/templates">View all</a>
+        </div>
+        <div class="templates-grid">
+          <!-- Template 1 -->
+          <div class="template-card fade-in" style="animation-delay:0s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/portfolio-resume/photography/hobby-photographer" aria-label="Personal portfolio" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/templates/hobby-photographer-screenshot.webp" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/portfolio-resume/photography/hobby-photographer" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Personal portfolio</span><span class="template-sub">Personal work showcase</span></div></div>
+              </a>
+            </div>
+          </div>
+          <!-- Template 2 -->
+          <div class="template-card fade-in" style="animation-delay:.05s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/saas/b2b-saas/lovable-slides" aria-label="Lovable slides" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/templates/lovable-slides-final.webp" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/saas/b2b-saas/lovable-slides" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Lovable slides</span><span class="template-sub">Code-powered presentation builder</span></div></div>
+              </a>
+            </div>
+          </div>
+          <!-- Template 3 -->
+          <div class="template-card fade-in" style="animation-delay:.1s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/blog/fashion/vesper" aria-label="Fashion blog" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/templates/vesper-screenshot.webp" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/blog/fashion/vesper" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Fashion blog</span><span class="template-sub">Minimal, playful design</span></div></div>
+              </a>
+            </div>
+          </div>
+          <!-- Template 4 -->
+          <div class="template-card fade-in" style="animation-delay:.15s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/events/event-platforms/event-platform-1" aria-label="Event Platform Website Template" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/templates/event-platform-1-screenshot.webp" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/events/event-platforms/event-platform-1" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Event Platform Website Template</span><span class="template-sub">Find, register, create events</span></div></div>
+              </a>
+            </div>
+          </div>
+          <!-- Template 5 -->
+          <div class="template-card fade-in" style="animation-delay:.2s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/e-commerce-website/online-store/ecommerce-store-1" aria-label="Ecommerce Store Website Template" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/templates/ecommerce-store-1-screenshot.webp" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/e-commerce-website/online-store/ecommerce-store-1" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Ecommerce Store Website Template</span><span class="template-sub">Premium design for webstore</span></div></div>
+              </a>
+            </div>
+          </div>
+          <!-- Template 6 -->
+          <div class="template-card fade-in" style="animation-delay:.25s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/portfolio-resume/architecture/architect-portfolio-1" aria-label="Architect Portfolio Website Template" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/templates/architect-portfolio-1-screenshot.webp" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/portfolio-resume/architecture/architect-portfolio-1" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Architect Portfolio Website Template</span><span class="template-sub">Firm website &amp; showcase</span></div></div>
+              </a>
+            </div>
+          </div>
+          <!-- Template 7 -->
+          <div class="template-card fade-in" style="animation-delay:.3s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/blog/lifestyle/perspective-lifestyle" aria-label="Personal blog" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a8b116a9-20b6-43a8-ae91-693ba5a35c3b/id-preview-172571d0--7410f81b-8218-4f2d-bb32-1ba1f84eabb2.lovable.app-1760028648399.png" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/blog/lifestyle/perspective-lifestyle" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Personal blog</span><span class="template-sub">Muted, intimate design</span></div></div>
+              </a>
+            </div>
+          </div>
+          <!-- Template 8 -->
+          <div class="template-card fade-in" style="animation-delay:.35s">
+            <div class="template-thumb-link" style="margin-bottom:.5rem">
+              <a href="https://lovable.dev/templates/blog/lifestyle/lifestyle-blog-3" aria-label="Lifestyle Blog" style="display:block;width:100%;height:100%">
+                <img src="https://lovable.dev/cdn-cgi/image/width=400,f=auto,fit=scale-down/templates/lifestyle-blog-3-screenshot.webp" alt="" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 25vw">
+              </a>
+            </div>
+            <div class="template-info">
+              <a href="https://lovable.dev/templates/blog/lifestyle/lifestyle-blog-3" tabindex="-1" aria-hidden="true">
+                <div class="template-info-inner"><div class="template-info-text"><span class="template-name">Lifestyle Blog</span><span class="template-sub">Sophisticated blog design</span></div></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DISCOVER APPS ── -->
+      <section>
+        <div class="section-row">
+          <div>
+            <h2 class="section-title" style="margin-bottom:.625rem">
+              Discover <span class="gradient-text-animate">apps</span>
+            </h2>
+            <p class="section-sub">Explore what others are building</p>
+          </div>
+          <a class="view-all-btn" href="https://lovable.dev/discover">View all</a>
+        </div>
+        <div class="apps-grid">
+          <!-- App 1: Iconstack -->
+          <article class="app-card" aria-label="Iconstack">
+            <a class="app-thumb-link" href="https://lovable.dev/products/iconstack" aria-label="View Iconstack">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/UTlQnbzsMUe5xVCQW6aDkhtQUxs2/social-1757627848363-Cover.png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/iconstack" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap">
+                    <img width="52" height="52" alt="Iconstack" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/UTlQnbzsMUe5xVCQW6aDkhtQUxs2/Screenshot%202025-11-24%20at%2017.39.19.png">
+                  </div>
+                  <div class="app-text-wrap"><span class="app-name">Iconstack</span><span class="app-tagline">50,000+ Free SVG Icons</span></div>
+                </div>
+              </a>
+              <div class="app-likes">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg>
+                <span aria-hidden="true">1213</span>
+              </div>
+            </div>
+          </article>
+          <!-- App 2: Attendflow -->
+          <article class="app-card" aria-label="Attendflow">
+            <a class="app-thumb-link" href="https://lovable.dev/products/attendflowio" aria-label="View Attendflow">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/ALj9BEIeZMXsfYd3hqMd972rzls2/Heading%20(1).png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/attendflowio" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap">
+                    <img width="52" height="52" alt="Attendflow" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/ALj9BEIeZMXsfYd3hqMd972rzls2/Attendflow%20Light%20logo%20Square.png">
+                  </div>
+                  <div class="app-text-wrap"><span class="app-name">Attendflow</span><span class="app-tagline">Event marketing made simple</span></div>
+                </div>
+              </a>
+              <div class="app-likes"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg><span aria-hidden="true">795</span></div>
+            </div>
+          </article>
+          <!-- App 3: creativable -->
+          <article class="app-card" aria-label="creativable">
+            <a class="app-thumb-link" href="https://lovable.dev/products/creativable-de" aria-label="View creativable">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/1NRL1SXSq0PQLvkCcfkSUwAzKrN2/1.png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/creativable-de" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap"><img width="52" height="52" alt="creativable" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/1NRL1SXSq0PQLvkCcfkSUwAzKrN2/android-chrome-512x512.png"></div>
+                  <div class="app-text-wrap"><span class="app-name">creativable</span><span class="app-tagline">All-in-one CRM, AI Assistant</span></div>
+                </div>
+              </a>
+              <div class="app-likes"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg><span aria-hidden="true">518</span></div>
+            </div>
+          </article>
+          <!-- App 4: Pilates Circle by Cult -->
+          <article class="app-card" aria-label="Pilates Circle by Cult">
+            <a class="app-thumb-link" href="https://lovable.dev/products/pilates-circles-by-cult" aria-label="View Pilates Circle by Cult">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/UTlQnbzsMUe5xVCQW6aDkhtQUxs2/Screenshot%202025-11-24%20at%2015.50.14.png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/pilates-circles-by-cult" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap"><img width="52" height="52" alt="Pilates Circle by Cult" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/UTlQnbzsMUe5xVCQW6aDkhtQUxs2/Group%201597884784.png"></div>
+                  <div class="app-text-wrap"><span class="app-name">Pilates Circle by Cult</span><span class="app-tagline">Move, full circle.</span></div>
+                </div>
+              </a>
+              <div class="app-likes"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg><span aria-hidden="true">489</span></div>
+            </div>
+          </article>
+          <!-- App 5: Opux AI -->
+          <article class="app-card" aria-label="Opux AI">
+            <a class="app-thumb-link" href="https://lovable.dev/products/opux" aria-label="View Opux AI">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/nn22w70E2jWKGpHvftbNLhoEVpY2/heroimage-lovable.png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/opux" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap"><img width="52" height="52" alt="Opux AI" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/nn22w70E2jWKGpHvftbNLhoEVpY2/linkedin-logo.png"></div>
+                  <div class="app-text-wrap"><span class="app-name">Opux AI</span><span class="app-tagline">Every successful app starts here</span></div>
+                </div>
+              </a>
+              <div class="app-likes"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg><span aria-hidden="true">424</span></div>
+            </div>
+          </article>
+          <!-- App 6: NeuroTunes AI -->
+          <article class="app-card" aria-label="NeuroTunes AI">
+            <a class="app-thumb-link" href="https://lovable.dev/products/neurotunescopy4privatesharing" aria-label="View NeuroTunes AI">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/lFLQD4G4AdaKMu3Y2t61VEd6c0h2/landing%20page.png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/neurotunescopy4privatesharing" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap"><img width="52" height="52" alt="NeuroTunes AI" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/lFLQD4G4AdaKMu3Y2t61VEd6c0h2/thumbnail%20logo.png"></div>
+                  <div class="app-text-wrap"><span class="app-name">NeuroTunes AI</span><span class="app-tagline">Adaptive music streaming engine</span></div>
+                </div>
+              </a>
+              <div class="app-likes"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg><span aria-hidden="true">309</span></div>
+            </div>
+          </article>
+          <!-- App 7: Schedra -->
+          <article class="app-card" aria-label="Schedra">
+            <a class="app-thumb-link" href="https://lovable.dev/products/nebula-control-desk" aria-label="View Schedra">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/zHVyO6oiNXTuPW6ymEYgo8SJDuG2/1.png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/nebula-control-desk" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap"><img width="52" height="52" alt="Schedra" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/zHVyO6oiNXTuPW6ymEYgo8SJDuG2/Untitled%20design%20(33).png"></div>
+                  <div class="app-text-wrap"><span class="app-name">Schedra</span><span class="app-tagline">All-in-One Content Creation Platform</span></div>
+                </div>
+              </a>
+              <div class="app-likes"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg><span aria-hidden="true">227</span></div>
+            </div>
+          </article>
+          <!-- App 8: Createspace -->
+          <article class="app-card" aria-label="Createspace">
+            <a class="app-thumb-link" href="https://lovable.dev/products/photospace-ai" aria-label="View Createspace">
+              <img alt="" loading="lazy" decoding="async" sizes="(max-width: 640px) 50vw, 200px"
+                src="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/UTlQnbzsMUe5xVCQW6aDkhtQUxs2/Screenshot%202025-11-24%20at%2015.21.52.png">
+            </a>
+            <div class="app-info">
+              <a class="app-info-left" href="https://lovable.dev/products/photospace-ai" tabindex="-1" aria-hidden="true">
+                <div class="app-info-inner">
+                  <div class="app-icon-wrap"><img width="52" height="52" alt="Createspace" loading="lazy" src="https://lovable.dev/cdn-cgi/image/width=104,f=auto,fit=scale-down/https://storage.googleapis.com/gpt-engineer-file-uploads/UTlQnbzsMUe5xVCQW6aDkhtQUxs2/image%20146.png"></div>
+                  <div class="app-text-wrap"><span class="app-name">Createspace</span><span class="app-tagline">AI Media Made Simple</span></div>
+                </div>
+              </a>
+              <div class="app-likes"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.75 9c0 3.827-2.451 6.89-4.752 8.936a24.6 24.6 0 0 1-4.247 3.012c-.606.337-.896.337-1.502 0a24.58 24.58 0 0 1-4.247-3.013c-2.229-1.98-4.6-4.918-4.745-8.579L2.25 9A5.75 5.75 0 0 1 12 4.871 5.75 5.75 0 0 1 21.75 9" clip-rule="evenodd"/></svg><span aria-hidden="true">179</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── LOVABLE IN NUMBERS ── -->
+      <section>
+        <div class="section-row" style="margin-bottom:2.5rem">
+          <div>
+            <h2 class="section-title" style="margin-bottom:.625rem">
+              Lovable <span class="gradient-text-animate">in numbers</span>
+            </h2>
+            <p class="section-sub">Millions of builders are already turning ideas into reality</p>
+          </div>
+        </div>
+        <div class="numbers-grid">
+          <div class="number-card">
+            <div class="number-big"><span class="counter" data-target="36">36</span><span>M+</span></div>
+            <div class="number-label">projects built on Lovable</div>
+          </div>
+          <div class="number-card">
+            <div class="number-big"><span class="counter" data-target="200">200</span><span>K+</span></div>
+            <div class="number-label">projects built per day on Lovable</div>
+          </div>
+          <div class="number-card">
+            <div class="number-big"><span class="counter" data-target="300">300</span><span>M</span></div>
+            <div class="number-label">visits per day to Lovable-built applications</div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /gap sections -->
+  </div><!-- /container -->
+
+  <!-- ── CTA: READY TO BUILD ── -->
+  <div class="cta-section" style="position:relative;padding-bottom:4rem">
+    <!-- Background pulse -->
+    <div class="cta-bg-wrap" aria-hidden="true">
+      <div class="cta-bg-inner" style="position:absolute;left:50%;aspect-ratio:1;width:200vw;min-width:2400px;transform:translateX(-50%)">
+        <div class="cta-bg-img-wrap" style="position:absolute;inset:0;top:-25%">
+          <img class="cta-bg-img" loading="lazy" decoding="async"
+            src="https://lovable.dev/cdn-cgi/image/width=3840,f=auto,fit=scale-down,quality=50/img/background/pulse.webp"
+            alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:blur(4px)"
+            srcset="https://lovable.dev/cdn-cgi/image/width=640,f=auto,fit=scale-down,quality=50/img/background/pulse.webp 640w,
+                    https://lovable.dev/cdn-cgi/image/width=1080,f=auto,fit=scale-down,quality=50/img/background/pulse.webp 1080w,
+                    https://lovable.dev/cdn-cgi/image/width=1920,f=auto,fit=scale-down,quality=50/img/background/pulse.webp 1920w,
+                    https://lovable.dev/cdn-cgi/image/width=3840,f=auto,fit=scale-down,quality=50/img/background/pulse.webp 3840w"
+            sizes="100vw">
+        </div>
+      </div>
+    </div>
+    <!-- Content -->
+    <div class="cta-content" style="position:relative;z-index:10;margin:5rem auto 5rem;max-width:36rem;padding:2rem 1.5rem 0;text-align:center">
+      <h1 class="cta-label" style="font-size:1.25rem;font-weight:400;color:hsl(var(--muted-foreground));margin-bottom:.5rem;display:block;text-align:center">AI App Builder</h1>
+      <h2 class="cta-heading" style="font-size:clamp(1.5rem,5vw,3.75rem);font-weight:600;line-height:1.1;letter-spacing:-.025em;text-align:center;margin-bottom:2rem">
+        <span class="gradient-text-animate">Ready to build?</span>
+      </h2>
+      <!-- Reuse chat form -->
+      <div style="width:100%">
+        <form class="chat-form">
+          <div style="min-width:0;width:100%">
+            <textarea class="chat-textarea" style="height:80px"
+              placeholder="Ask Lovable to create a landing page for my..."
+              maxlength="50000"></textarea>
+          </div>
+          <div class="chat-actions">
+            <button class="btn-plus" type="button" disabled>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem" aria-hidden="true"><path fill="currentColor" d="M11.25 20v-7.25H4a.75.75 0 0 1 0-1.5h7.25V4a.75.75 0 0 1 1.5 0v7.25H20a.75.75 0 0 1 0 1.5h-7.25V20a.75.75 0 0 1-1.5 0"/></svg>
+            </button>
+            <div class="chat-right-actions">
+              <button class="btn-plan" type="button" disabled><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1rem;height:1rem" aria-hidden="true"><path fill="currentColor" d="M3.752 7a2.25 2.25 0 0 1 2.25-2.25h12A2.25 2.25 0 0 1 20.252 7v8a2.25 2.25 0 0 1-2.25 2.25h-1a.75.75 0 0 0-.75.75v1.676l-3.864-2.319-.09-.046a.8.8 0 0 0-.296-.061h-6A2.25 2.25 0 0 1 3.752 15zm-1.5 8a3.75 3.75 0 0 0 3.75 3.75h5.792l4.822 2.894A.75.75 0 0 0 17.752 21v-2.25h.25a3.75 3.75 0 0 0 3.75-3.75V7a3.75 3.75 0 0 0-3.75-3.75h-12A3.75 3.75 0 0 0 2.252 7z"/></svg></button>
+              <button class="btn-mic" type="button" disabled><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1rem;height:1rem" aria-hidden="true"><path fill="currentColor" d="M11.25 21v-2.286a8.25 8.25 0 0 1-7.5-8.214.75.75 0 0 1 1.5 0 6.75 6.75 0 0 0 13.5 0 .75.75 0 0 1 1.5 0 8.25 8.25 0 0 1-7.5 8.214V21a.75.75 0 0 1-1.5 0m4-14a3.25 3.25 0 0 0-6.5 0v3a3.25 3.25 0 0 0 6.5 0zm1.5 3a4.75 4.75 0 1 1-9.5 0V7a4.75 4.75 0 0 1 9.5 0z"/></svg></button>
+              <button class="btn-send" type="submit" disabled><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1.25rem;height:1.25rem" aria-hidden="true"><path fill="currentColor" d="M11 19V7.415l-3.293 3.293a1 1 0 1 1-1.414-1.414l5-5 .074-.067a1 1 0 0 1 1.34.067l5 5a1 1 0 1 1-1.414 1.414L13 7.415V19a1 1 0 1 1-2 0"/></svg></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <div class="footer-inner" style="max-width:none;padding:0 1.5rem">
+      <footer class="footer-box" style="position:relative;border-radius:1rem;border:1px solid hsl(var(--muted-border));background:hsl(var(--muted));padding:1.5rem">
+        <nav class="footer-nav" aria-label="Footer">
+          <!-- Logo col -->
+          <div class="footer-logo-col">
+            <a class="footer-logo" href="/" aria-label="Go home">
+              <svg viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:2rem;height:2rem">
+                <mask id="fm-mask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.89785 0C10.7074 0 13.7957 3.17898 13.7957 7.10046V9.79908H16.0913C19.9009 9.79908 22.9892 12.9781 22.9892 16.8995C22.9892 20.821 19.9009 24 16.0913 24H0V7.10046C0 3.17898 3.08827 0 6.89785 0Z" fill="url(#fm-g)"/>
+                </mask>
+                <g mask="url(#fm-mask)">
+                  <g filter="url(#fm-f0)"><ellipse cx="10.0844" cy="12.8114" rx="15.5619" ry="15.9769" fill="#4B73FF"/></g>
+                  <g filter="url(#fm-f1)"><ellipse cx="11.7941" cy="4.04332" rx="19.9306" ry="15.9769" fill="#FF66F4"/></g>
+                  <g filter="url(#fm-f2)"><ellipse cx="15.0451" cy="1.037" rx="15.5619" ry="14.0311" fill="#FF0105"/></g>
+                  <g filter="url(#fm-f3)"><ellipse cx="12.071" cy="4.03913" rx="9.35889" ry="9.60846" fill="#FE7B02"/></g>
+                </g>
+                <defs>
+                  <filter id="fm-f0" x="-12.6378" y="-10.3257" width="45.4442" height="46.2743" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+                  <filter id="fm-f1" x="-15.2967" y="-19.0938" width="54.1815" height="46.2743" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+                  <filter id="fm-f2" x="-7.67707" y="-20.1544" width="45.4442" height="42.3827" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+                  <filter id="fm-f3" x="-4.44806" y="-12.7296" width="33.0382" height="33.5375" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.58011" result="effect1_foregroundBlur"/></filter>
+                  <linearGradient id="fm-g" x1="7.73627" y1="4.21757" x2="15.0724" y2="23.8669" gradientUnits="userSpaceOnUse"><stop offset="0.025" stop-color="#FF8E63"/><stop offset="0.56" stop-color="#FF7EB0"/><stop offset="0.95" stop-color="#4B73FF"/></linearGradient>
+                </defs>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Company -->
+          <div class="footer-col">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="/careers">Careers</a></li>
+              <li><a href="/brand">Press &amp; media</a></li>
+              <li><a href="/enterprise-landing">Enterprise</a></li>
+              <li><a href="/security">Security</a></li>
+              <li><a href="https://trust.lovable.dev" target="_blank" rel="noopener noreferrer">Trust center<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="/partners">Partnerships</a></li>
+            </ul>
+          </div>
+
+          <!-- Product -->
+          <div class="footer-col">
+            <h3>Product</h3>
+            <ul>
+              <li><a href="/pricing">Pricing</a></li>
+              <li><a href="/students">Student discount</a></li>
+              <li><a href="/founders">Founders</a></li>
+              <li><a href="/product-managers">Product Managers</a></li>
+              <li><a href="/designers">Designers</a></li>
+              <li><a href="/marketers">Marketers</a></li>
+              <li><a href="/sales">Sales</a></li>
+              <li><a href="/ops">Ops</a></li>
+              <li><a href="/people">People</a></li>
+              <li><a href="/prototypes">Prototyping</a></li>
+              <li><a href="/tools">Internal Tools</a></li>
+              <li><a href="https://docs.lovable.dev/integrations/introduction" target="_blank" rel="noopener noreferrer">Connections<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="https://docs.lovable.dev/changelog" target="_blank" rel="noopener noreferrer">Changelog<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="https://status.lovable.dev/" target="_blank" rel="noopener noreferrer">Status<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+            </ul>
+          </div>
+
+          <!-- Resources -->
+          <div class="footer-col">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="https://docs.lovable.dev/introduction/welcome" target="_blank" rel="noopener noreferrer">Learn<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="/templates">Templates</a></li>
+              <li><a href="/guides">Guides</a></li>
+              <li><a href="/videos">Videos</a></li>
+              <li><a href="/blog">Blog</a></li>
+              <li><a href="/support">Support</a></li>
+            </ul>
+          </div>
+
+          <!-- Legal -->
+          <div class="footer-col">
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="/privacy">Privacy policy</a></li>
+              <li><a href="/do-not-sell-or-share-my-personal-information">Cookie settings</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
+              <li><a href="/platform-rules">Platform rules</a></li>
+              <li><a href="/abuse">Report abuse</a></li>
+              <li><a href="/security">Report security concerns</a></li>
+              <li><a href="/data-processing-agreement">DPA</a></li>
+            </ul>
+          </div>
+
+          <!-- Community -->
+          <div class="footer-col">
+            <h3>Community</h3>
+            <ul>
+              <li><a href="/experts/apply">Apply to our expert program</a></li>
+              <li><a href="/experts">Hire a Lovable expert</a></li>
+              <li><a href="/affiliates">Affiliates</a></li>
+              <li><a href="/community-code-of-conduct">Code of conduct</a></li>
+              <li><a href="https://discord.com/invite/lovable-dev" target="_blank" rel="noopener noreferrer">Discord<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="https://reddit.com/r/lovable" target="_blank" rel="noopener noreferrer">Reddit<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="https://twitter.com/Lovable" target="_blank" rel="noopener noreferrer">X / Twitter<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="https://www.youtube.com/@lovable" target="_blank" rel="noopener noreferrer">YouTube<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/company/lovable-dev/" target="_blank" rel="noopener noreferrer">LinkedIn<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.25 19V6.811l-3.72 3.72a.75.75 0 1 1-1.06-1.06l5-5 .114-.094a.75.75 0 0 1 .947.093l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.719v12.19a.75.75 0 1 1-1.5 0"/></svg></a></li>
+            </ul>
+          </div>
+
+          <!-- Language selector -->
+          <div class="footer-lang-col">
+            <button class="btn-lang" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width:1rem;height:1rem;flex-shrink:0" aria-hidden="true"><path fill="currentColor" d="M7.25 12c0-.773.043-1.526.122-2.25H4.063a8.25 8.25 0 0 0 0 4.5h3.31A21 21 0 0 1 7.25 12m1.879 3.75c.186.87.434 1.65.727 2.31.337.757.719 1.322 1.104 1.689.381.363.732.501 1.04.501s.659-.138 1.04-.501c.385-.367.767-.932 1.104-1.69.293-.66.54-1.44.727-2.309zm-4.477 0a8.27 8.27 0 0 0 4.371 3.943 9 9 0 0 1-.537-1.024c-.375-.845-.676-1.833-.887-2.919zm11.75 0c-.212 1.086-.513 2.074-.888 2.919a9 9 0 0 1-.538 1.024 8.27 8.27 0 0 0 4.372-3.943zM12 3.75c-.308 0-.659.138-1.04.501-.385.367-.767.933-1.104 1.69-.293.66-.54 1.44-.727 2.309h5.742a12 12 0 0 0-.727-2.31c-.337-.756-.719-1.322-1.104-1.689-.381-.363-.732-.501-1.04-.501m5 0a8.28 8.28 0 0 0-4.372 3.944h2.947c.21-1.086.512-2.074.887-2.919q.245-.55.537-1.025M8.75 12c0 .782.047 1.536.132 2.25h6.236c.085-.714.132-1.468.132-2.25s-.047-1.536-.132-2.25H8.882A19 19 0 0 0 8.75 12m12 0c0 5.385-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12 6.615 2.25 12 2.25s9.75 4.365 9.75 9.75"/></svg>
+              <span>EN</span>
+            </button>
+          </div>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ── Meet Lovable Step Switching ──
+const steps = document.querySelectorAll('.meet-step');
+const videos = document.querySelectorAll('.meet-video-slot');
+const vidEls = [document.getElementById('vid0'), document.getElementById('vid1'), document.getElementById('vid2')];
+
+function activateStep(idx) {
+  steps.forEach((s,i) => {
+    s.classList.toggle('active', i === idx);
+    s.classList.toggle('inactive', i !== idx);
+    s.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+  });
+  videos.forEach((v,i) => {
+    v.classList.toggle('active', i === idx);
+    v.classList.toggle('inactive', i !== idx);
+    if (i === idx && vidEls[i]) {
+      vidEls[i].play().catch(()=>{});
+    } else if (vidEls[i]) {
+      vidEls[i].pause();
+    }
+  });
+}
+
+steps.forEach((s, i) => {
+  s.addEventListener('click', () => activateStep(i));
+  s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') activateStep(i); });
+});
+
+// Auto-play first video
+if (vidEls[0]) vidEls[0].play().catch(()=>{});
+
+// ── Counter Animation ──
+const counters = document.querySelectorAll('.counter');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = target / 50;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current);
+      if (current >= target) {
+        el.textContent = target;
+        clearInterval(timer);
+      }
+    }, 28);
+    obs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => obs.observe(c));
+</script>
+</body>
+</html>
